@@ -1,11 +1,11 @@
 // grid_test.cpp: map parsing, bounds checks, and neighbor lists.
+#include "pathfinder/grid.hpp"
+
 #include <gtest/gtest.h>
 
 #include <sstream>
 #include <stdexcept>
 #include <string>
-
-#include "pathfinder/grid.hpp"
 
 using pathfinder::Grid;
 using pathfinder::Moves;

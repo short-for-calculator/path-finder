@@ -31,7 +31,8 @@ SearchResult bfs(const Grid& grid, Point start, Point goal, Moves moves) {
     std::vector<int> parent(static_cast<std::size_t>(cells), -1);
     std::vector<char> seen(static_cast<std::size_t>(cells), 0);
 
-    // bfs visits cells in order of distance, so the first time we reach the goal is the shortest way
+    // bfs visits cells in order of distance, so the first time we reach the goal is the shortest
+    // way
     std::queue<Point> frontier;
     frontier.push(start);
     seen[static_cast<std::size_t>(grid.index(start))] = 1;
@@ -62,7 +63,8 @@ SearchResult bfs(const Grid& grid, Point start, Point goal, Moves moves) {
     }
 
     // walk back from the goal through the parents, then flip it to go start -> goal
-    for (int i = grid.index(goal); i != grid.index(start); i = parent[static_cast<std::size_t>(i)]) {
+    for (int i = grid.index(goal); i != grid.index(start);
+         i = parent[static_cast<std::size_t>(i)]) {
         result.path.push_back(grid.point(i));
     }
     result.path.push_back(start);

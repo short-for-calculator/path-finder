@@ -1,4 +1,6 @@
 // search_test.cpp: bfs on an open grid, a maze, an unreachable goal, and start == goal.
+#include "pathfinder/search.hpp"
+
 #include <gtest/gtest.h>
 
 #include <cstdlib>
@@ -6,7 +8,6 @@
 #include <string>
 
 #include "pathfinder/grid.hpp"
-#include "pathfinder/search.hpp"
 
 using pathfinder::bfs;
 using pathfinder::Grid;

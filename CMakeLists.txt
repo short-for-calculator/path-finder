@@ -7,16 +7,16 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # default to a release build if none was picked (-DCMAKE_BUILD_TYPE=Debug for debugging)
-if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+if (NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Release)
-endif()
+endif ()
 
 # strict warnings, and treat every warning as an error
-if(MSVC)
+if (MSVC)
     set(WARNINGS /W4 /WX)
-else()
+else ()
     set(WARNINGS -Wall -Wextra -Wpedantic -Werror)
-endif()
+endif ()
 
 # the path finding code, shared by the program and the tests
 add_library(pathfinder_core src/grid.cpp src/search.cpp)
@@ -30,7 +30,7 @@ target_compile_options(pathfinder PRIVATE ${WARNINGS})
 
 # tests: googletest is downloaded at configure time
 option(PATHFINDER_BUILD_TESTS "build the unit tests" ON)
-if(PATHFINDER_BUILD_TESTS)
+if (PATHFINDER_BUILD_TESTS)
     include(FetchContent)
     FetchContent_Declare(
             googletest
@@ -50,4 +50,4 @@ if(PATHFINDER_BUILD_TESTS)
 
     include(GoogleTest)
     gtest_discover_tests(pathfinder_tests)
-endif()
+endif ()
