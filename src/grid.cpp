@@ -23,9 +23,18 @@ namespace {
 bool terrain_is_open(char c, bool& known) {
     known = true;
     switch (c) {
-        case '.': case 'G': case 'S': return true;
-        case '@': case 'O': case 'T': case 'W': return false;
-        default: known = false; return false;
+        case '.':
+        case 'G':
+        case 'S':
+            return true;
+        case '@':
+        case 'O':
+        case 'T':
+        case 'W':
+            return false;
+        default:
+            known = false;
+            return false;
     }
 }
 
@@ -74,8 +83,8 @@ Grid Grid::parse(std::istream& in) {
             bool known = false;
             bool is_open = terrain_is_open(row[x], known);
             if (!known) {
-                throw std::runtime_error("unknown terrain '" + std::string(1, row[x]) +
-                                         "' at x=" + std::to_string(x) + ", y=" + std::to_string(y));
+                throw std::runtime_error("unknown terrain '" + std::string(1, row[x]) + "' at x=" +
+                                         std::to_string(x) + ", y=" + std::to_string(y));
             }
             open.push_back(is_open ? 1 : 0);
         }

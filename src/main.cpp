@@ -49,7 +49,8 @@ Point parse_point(const std::string& text, const std::string& flag) {
         std::size_t used_x = 0, used_y = 0;
         int x = std::stoi(text.substr(0, comma), &used_x);
         int y = std::stoi(text.substr(comma + 1), &used_y);
-        if (used_x != comma || used_y != text.size() - comma - 1) throw std::invalid_argument("extra");
+        if (used_x != comma || used_y != text.size() - comma - 1)
+            throw std::invalid_argument("extra");
         return {x, y};
     } catch (const std::exception&) {
         throw UsageError(flag + " expects X,Y like 3,4 but got '" + text + "'");
@@ -83,9 +84,12 @@ Options parse_args(int argc, char* argv[]) {
             if (value != "bfs") throw UsageError("unknown --algo '" + value + "'; available: bfs");
             opts.algo = value;
         } else if (flag == "--moves") {
-            if (value == "4") opts.moves = Moves::Four;
-            else if (value == "8") opts.moves = Moves::Eight;
-            else throw UsageError("--moves must be 4 or 8, got '" + value + "'");
+            if (value == "4")
+                opts.moves = Moves::Four;
+            else if (value == "8")
+                opts.moves = Moves::Eight;
+            else
+                throw UsageError("--moves must be 4 or 8, got '" + value + "'");
         } else {
             throw UsageError("unknown option '" + flag + "'");
         }
