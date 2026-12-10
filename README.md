@@ -1,4 +1,4 @@
-[![CI](https://github.com/wall-hacks/path-finder/actions/workflows/ci.yml/badge.svg)](https://github.com/wall-hacks/path-finder/actions/workflows/ci.yml)
+[![CI]()](https://github.com/wall-hacks/path-finder/actions/workflows/ci.yml)
 
 # path-finder
 
