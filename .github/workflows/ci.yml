@@ -42,7 +42,7 @@ jobs:
         run: ./build/pathfinder --map maps/maze.map --start 1,1 --goal 10,7
   format:
     name: clang-format
-    runs-on: ubuntu-24.04 [Beta]
+    runs-on: ubuntu-24.04 
     steps:
       - uses: actions/checkout@v4
       - name: Install clang-format-18
