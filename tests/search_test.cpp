@@ -86,3 +86,12 @@ TEST(Bfs, RejectsBlockedOrOffMapEndpoints) {
     EXPECT_THROW(bfs(g, {0, 0}, {10, 7}), std::invalid_argument);   // start is a wall
     EXPECT_THROW(bfs(g, {1, 1}, {50, 50}), std::invalid_argument);  // goal is off the map
 }
+
+TEST(Dijkstra, MatchesBfsOnMaze) {
+    auto grid = pathfinder::Grid::load(std::string(MAPS_DIR) + "/maze.map");
+    auto b = pathfinder::bfs(grid, {1, 1}, {10, 7});
+    auto d = pathfinder::dijkstra(grid, {1, 1}, {10, 7});
+    EXPECT_TRUE(d.found);
+    EXPECT_EQ(d.length, b.length);
+    EXPECT_DOUBLE_EQ(d.cost, 17.0);
+}

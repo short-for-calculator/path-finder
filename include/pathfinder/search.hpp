@@ -19,9 +19,8 @@ struct SearchResult {
 // throws std::invalid_argument if start or goal is off the map or blocked.
 SearchResult bfs(const Grid& grid, Point start, Point goal, Moves moves = Moves::Four);
 
-// djikstra's algorithm: cheapest path when moves can cost different amounts
+// dijkstra's algorithm: cheapest path when moves can cost different amounts.
 
-// throws std::invalid_argument if start or goal is off the map or blocked
-
-SearchResult djikstra(const Grid& grid, Point start, Moves moves = Moves::Four);
+// throws std::invalid_argument if start or goal is off the map or blocked.
+SearchResult dijkstra(const Grid& grid, Point start, Point goal, Moves moves = Moves::Four);
 }  // namespace pathfinder
